@@ -8,7 +8,7 @@ FROM  `tbl_signups_17`
 INNER JOIN  `tbl_companies` ON tbl_signups_17.CompanyUnit = tbl_companies.CompanyUnit
 WHERE LOWER(tbl_companies.CompanyString) = LOWER(@p0) AND tbl_signups_17.RegisteeType <= 1 ORDER BY Type, LastName```
 
-###Args
+### Args
 Company `VARCHAR(30)`: The company to filter for
 
 ## Show company totals
