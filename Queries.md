@@ -1,4 +1,3 @@
-# Queries
 These are SQL queries that are useful for extracting data from the database.
 
 ## Show all from Company
