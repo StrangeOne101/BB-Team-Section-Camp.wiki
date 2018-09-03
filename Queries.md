@@ -68,3 +68,9 @@ WHERE tbl_signups_17.RefNo = UPPER(@p0)```
 
 ### Args
 ReferenceNo `VARCHAR(12)`: The reference number they used
+
+## Database Dump 
+Gets all the data in the database in one readable table, ready to convert to CSV.
+
+### Query
+```SELECT tbl_signups_18.ID, tbl_signups_18.FirstName, tbl_signups_18.LastName, tbl_companies.CompanyName AS Company, tbl_registee_types.TypeName AS Type, tbl_signups_18.Email, tbl_signups_18.DOB, tbl_signups_18.Address, tbl_signups_18.Phone, tbl_signups_18.MobilePhone, tbl_signups_18.ContactName, tbl_signups_18.ContactPhone, tbl_signups_18.MedicalDetails, tbl_signups_18.FoodDetails, tbl_signups_18.CadetID, tbl_signups_18.DateRegistered, IF (tbl_signups_18.DatePaid IS NULL, "Not Yet Received", DatePaid) AS DatePaid, tbl_signups_18.RefNo, IF(tbl_signups_18.PhotoPerm=1,'Yes','No') AS PhotoPerm FROM tbl_signups_18 INNER JOIN tbl_companies ON tbl_signups_18.CompanyUnit = tbl_companies.CompanyID INNER JOIN tbl_registee_types ON tbl_signups_18.RegisteeType = tbl_registee_types.TypeID ORDER BY TypeID, CompanyID, LastName, FirstName```
