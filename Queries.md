@@ -43,6 +43,12 @@ Shows who has paid and not paid, along with the reference numbers for everyone.
 ```SELECT tbl_signups_17.FirstName, tbl_signups_17.LastName, tbl_companies.CompanyString, tbl_signups_17.RefNo, tbl_signups_17.DatePaid, IF( tbl_signups_17.RegisteeType =1, "Leader",  "Child" ) AS `Type` FROM `tbl_signups_17`
 LEFT OUTER JOIN `tbl_companies` ON tbl_signups_17.CompanyUnit=tbl_companies.CompanyUnit WHERE tbl_signups_17.RegisteeType <= 1 ORDER BY DatePaid, Type, LastName```
 
+## Yet to pay
+Show people that have yet to pay, excluding companies paying as a whole
+
+### Query
+```SELECT tbl_signups_19.FirstName, tbl_signups_19.LastName, tbl_registee_types.TypeName AS Type, tbl_companies.CompanyName AS Company, tbl_signups_19.Email, tbl_signups_19.ContactName FROM tbl_signups_19 INNER JOIN `tbl_companies` ON tbl_signups_19.CompanyUnit=tbl_companies.CompanyID INNER JOIN `tbl_registee_types` ON tbl_signups_19.RegisteeType = tbl_registee_types.TypeID WHERE tbl_signups_19.DatePaid IS NULL AND tbl_companies.PayingAsCompany = 0```
+
 ## Show Totals
 Shows all people registered for camp. The number of leaders, children, and people not attending.
 
