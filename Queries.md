@@ -53,7 +53,7 @@ Show people that have yet to pay, excluding companies paying as a whole
 Shows all people registered for camp. The number of leaders, children, and people not attending.
 
 ### Query
-```SELECT IF( tbl_signups_17.RegisteeType =1, "Leader",  IF (tbl_signups_17.RegisteeType =0, "Child", "Not Attending")) AS `Type` , Count(tbl_signups_17.CompanyUnit) AS `Total Count` FROM  `tbl_signups_17` GROUP BY Type```
+```SELECT tbl_registee_types.TypeName as `Type`, Count(tbl_signups_19.RegisteeType) AS `Count` FROM `tbl_signups_19` INNER JOIN tbl_registee_types ON tbl_signups_19.RegisteeType = tbl_registee_types.TypeID GROUP BY `Type````
 
 ## Update Date Paid (Part 1)
 Gets a reference number and marks them as paid (using the current date as payment date)
