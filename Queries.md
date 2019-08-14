@@ -15,10 +15,7 @@ Company `VARCHAR(30)`: The company to filter for
 Show how many from each company are registered (both leaders and children)
 
 ### Query
-```SELECT tbl_companies.CompanyString AS `Company`, IF( tbl_signups_17.RegisteeType =1,  "Leader",  "Child" )AS  `Type` , Count(tbl_signups_17.CompanyUnit) AS `Count`
-FROM  `tbl_signups_17`
-INNER JOIN  `tbl_companies` ON tbl_signups_17.CompanyUnit = tbl_companies.CompanyUnit WHERE tbl_signups_17.RegisteeType <= 1
-GROUP BY tbl_companies.CompanyString, Type ORDER BY CompanyString, Type```
+```SELECT tbl_companies.CompanyName AS `Company`, tbl_registee_types.TypeName AS `Type` , Count(tbl_signups_19.CompanyUnit) AS `Count` FROM `tbl_signups_19` INNER JOIN `tbl_companies` ON tbl_signups_19.CompanyUnit = tbl_companies.CompanyID INNER JOIN tbl_registee_types ON tbl_signups_19.RegisteeType = tbl_registee_types.TypeID WHERE tbl_signups_19.RegisteeType <= 3 GROUP BY tbl_companies.CompanyName, Type ORDER BY CompanyName, Type```
 
 ## Show dietary needs
 Shows all people registered that have dietary requirements
